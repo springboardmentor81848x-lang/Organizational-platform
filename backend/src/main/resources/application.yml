@@ -1,0 +1,22 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/okgap}
+    username: ${DB_USER:okgap}
+    password: ${DB_PASSWORD:okgap}
+  jpa:
+    hibernate.ddl-auto: update
+    open-in-view: false
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USER:}
+    password: ${MAIL_PASSWORD:}
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-development-secret-to-at-least-32-bytes}
+    expiry-minutes: 480
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  seed-demo-data: ${SEED_DEMO_DATA:true}
+management.endpoints.web.exposure.include: health
