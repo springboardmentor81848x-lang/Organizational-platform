@@ -1,0 +1,24 @@
+# Milestone 1 stack: PostgreSQL + Spring Boot API + React (served by Nginx).
+# Redis, RabbitMQ and Elasticsearch are added in the milestones that use them.
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_DB: okgap, POSTGRES_USER: okgap, POSTGRES_PASSWORD: okgap }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U okgap"], interval: 5s, retries: 10 }
+  backend:
+    build: ./backend
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/okgap
+      DB_USER: okgap
+      DB_PASSWORD: okgap
+      JWT_SECRET: ${JWT_SECRET:-change-this-development-secret-to-at-least-32-bytes}
+      FRONTEND_URL: http://localhost:8081
+      SEED_DEMO_DATA: "true"
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["8081:80"]
+volumes:
+  pgdata:
