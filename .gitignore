@@ -1,0 +1,15 @@
+.env
+*.log
+**/.env
+node_modules/
+**/node_modules/
+backend/target/
+*.log
+# Sensitive configuration files
+backend/src/main/resources/application.properties
+backend/src/main/resources/application copy.properties
+# Local Postman environment (may contain secrets)
+Postman_Testing/Infosys_Project_Environment.json
+
+# Temporary testing and analysis files
+scratch/
